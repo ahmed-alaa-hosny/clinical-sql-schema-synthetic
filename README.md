@@ -27,7 +27,7 @@ Foreign keys, CHECK constraints and two indexes are in the file.
 6. Integrity checks, all returning 0: discharge before admission, stays without a principal diagnosis, orphan diagnosis rows, overlapping stays for one patient
 
 ## Validation
-`run_checks_and_chart.py` compares Q3 with the probabilities planted in `build_db.py` (`check_against_planted.csv`). Q3 counts every stay as an index stay, including the readmission stays the generator adds, so the expected rate is lower than the planted probability. That is why the diamonds in the chart sit below the planted values. Z-scores: I50.9 -1.46, J44.1 -0.01, J18.9 0.64, E11.9 -0.20, S72.0 0.77, K35.8 -0.02, I10 -2.20. Q3 and Q4 give identical counts here because the generator only plants same-diagnosis readmissions.
+`run_checks_and_chart.py` compares Q3 with the probabilities planted in `build_db.py` (`check_against_planted.csv`). Q3 counts every stay as an index stay, including the readmission stays the generator adds, so the expected rate is lower than the planted probability. The grey dots in the chart show this expected rate, not the planted probability. Z-scores: I50.9 -1.46, J44.1 -0.01, J18.9 0.64, E11.9 -0.20, S72.0 0.77, K35.8 -0.02, I10 -2.20. Q3 and Q4 give identical counts here because the generator only plants same-diagnosis readmissions.
 
 My first version of the generator made some patients' stays overlap in time. Query 6 found 35 overlapping pairs, so I fixed the generator and the check now returns 0. That is the point of keeping the checks in the project.
 
@@ -39,3 +39,5 @@ My first version of the generator made some patients' stays overlap in time. Que
 
 ## Run
 `python build_db.py && sqlite3 clinical.db < queries.sql && python run_checks_and_chart.py` (Python 3, pandas, matplotlib). `clinical.db` is rebuilt, not stored.
+
+The chart above is drawn by `make_dark_chart.py` with the shared dark theme in `theme.py` (`python make_dark_chart.py`).
